@@ -9,7 +9,7 @@
 
 ## 데모
 
-<!-- 데모 주소: 배포 후 입력 -->
+**데모: https://salary-calculation.eunsol1882.workers.dev** (Cloudflare Workers + Supabase)
 
 가상의 매장 2곳과 구성원 3명, 2026년 11~12월 근무 기록이 들어 있는 데모 전용 DB입니다. 실제 매장·직원 정보는 없습니다.
 
@@ -20,7 +20,13 @@
 | 알바생 | staff1@example.com | 근무 달력(승인·대기·임시저장), 12월 시급 인상 반영된 예상 급여 |
 | 알바생 | staff2@example.com | 반려된 근무 1건 수정 후 재제출, 주 15시간 미만이라 주휴수당 없음 |
 
-<!-- 비밀번호: 배포 후 입력 -->
+비밀번호는 네 계정 모두 `1234!!`입니다. 누구나 데이터를 바꿀 수 있는 공용 데모라, 화면이 다르게 보이면 데모 DB를 다시 시드합니다. 첫 접속 때는 무료 플랜 DB가 깨어나느라 몇 초 걸릴 수 있습니다.
+
+| 사장님 · 검토 완료 근무표 | 사장님 · 11월 급여(지급 완료) |
+| --- | --- |
+| ![사장님 근무표](docs/screenshots/01-owner-schedule.jpg) | ![사장님 급여](docs/screenshots/02-owner-payroll.jpg) |
+| **매니저 · 근무 검토** | **알바생 · 근무 달력** |
+| ![매니저 근무 검토](docs/screenshots/03-manager-review.jpg) | ![알바생 근무 달력](docs/screenshots/04-employee-calendar.jpg) |
 
 ## 역할별 기능
 
