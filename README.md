@@ -7,7 +7,20 @@
 - 역할: 기획, DB 설계, 프론트엔드, Supabase(RLS·RPC) 전부
 - 설계 과정: [velog — React와 Supabase로 만드는 아르바이트 급여 관리 웹 서비스](https://velog.io/@sol2559/React%EC%99%80-Supabase%EB%A1%9C-%EB%A7%8C%EB%93%9C%EB%8A%94-%EC%95%84%EB%A5%B4%EB%B0%94%EC%9D%B4%ED%8A%B8-%EA%B8%89%EC%97%AC-%EA%B4%80%EB%A6%AC-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4)
 
-<!-- 배포 후: 데모 주소, 테스트 계정, 화면 스크린샷 -->
+## 데모
+
+<!-- 데모 주소: 배포 후 입력 -->
+
+가상의 매장 2곳과 구성원 3명, 2026년 11~12월 근무 기록이 들어 있는 데모 전용 DB입니다. 실제 매장·직원 정보는 없습니다.
+
+| 역할 | 이메일 | 둘러볼 곳 |
+| --- | --- | --- |
+| 사장님 | owner@example.com | 매장 2곳 대시보드, 11월 급여(지급 완료), 검토 완료 근무표 |
+| 매니저 | manager@example.com | 승인 대기 4건 승인·반려, 12월 급여 계산 |
+| 알바생 | staff1@example.com | 근무 달력(승인·대기·임시저장), 12월 시급 인상 반영된 예상 급여 |
+| 알바생 | staff2@example.com | 반려된 근무 1건 수정 후 재제출, 주 15시간 미만이라 주휴수당 없음 |
+
+<!-- 비밀번호: 배포 후 입력 -->
 
 ## 역할별 기능
 
@@ -58,6 +71,8 @@ flowchart LR
 
 ## 테스트
 
+**프론트 단위 테스트**
+
 ```bash
 cd web
 npm test           # 단위 테스트 58개 (Node test runner + tsx)
@@ -67,9 +82,16 @@ npm run build      # 프로덕션 빌드
 
 급여 계산(주휴 환산, 시급 이력 적용, 월 경계, 입사·퇴사 주, 절사, 매장별 주 시작 요일, 멱등성), 근무 입력 검증, 근무 상태 표시, 최저임금, 비밀번호 규칙, 인증 오류 메시지를 테스트합니다.
 
+**DB 권한 점검**
+
+- [`supabase/seed/demo_seed.sql`](supabase/seed/demo_seed.sql)은 데이터를 직접 넣지 않고, 단계마다 해당 사용자의 JWT로 `authenticated` 역할이 되어 앱과 같은 RPC·쿼리를 호출합니다. 매장 생성 → 초대 코드로 참여 → 시급 설정 → 근무 입력·제출 → 승인·반려 → 급여 계산·확정·지급이 RLS와 상태 전이 트리거를 모두 통과해야 끝까지 실행됩니다.
+- [`supabase/tests/permission_checks.sql`](supabase/tests/permission_checks.sql)은 시드 이후 막혀야 하는 동작 11가지(다른 직원 기록 조회, 본인 근무 승인, 본인 시급 변경, 매니저의 급여 확정, 지급 완료 달의 근무 삭제 등)를 각 역할로 시도해 모두 거절되는지 확인하고 rollback 합니다.
+- 11월 급여 결과(주 22시간 근무자 주휴 17.6시간, 주 10시간 근무자 주휴 0시간 등)는 손으로 계산한 값과 일치합니다.
+
 ## 실행 방법
 
 1. Supabase 프로젝트를 만들고, SQL Editor에서 `supabase/migrations/0001_init.sql`부터 번호 순서대로 실행합니다.
+   데모 데이터가 필요하면 Authentication에서 `demo_seed.sql` 상단에 적힌 4개 계정을 만든 뒤 시드와 권한 점검을 차례로 실행합니다.
 2. 환경변수를 설정합니다.
    ```bash
    cd web
@@ -84,6 +106,8 @@ npm run build      # 프로덕션 빌드
 ```
 ├─ docs/                    설계문서, ERD, 근무 검토 흐름
 ├─ supabase/migrations/     스키마 · RLS · RPC · 트리거 (0001~0019)
+├─ supabase/seed/           데모 데이터 (실제 사용자 흐름 그대로 실행)
+├─ supabase/tests/          역할별 권한 점검 SQL
 └─ web/src/
    ├─ features/             도메인 로직과 테스트 (payroll, workRecords, wages, stores, auth, holidays)
    ├─ pages/                auth, onboarding, employee, manager, owner
@@ -93,7 +117,7 @@ npm run build      # 프로덕션 빌드
 
 ## 남은 일
 
-- 배포 후 역할별 RLS 시나리오 점검 ([docs/work-review-flow.md](docs/work-review-flow.md)의 확인 항목)
-- DB 통합 테스트 자동화
+- 권한 점검 SQL을 CI(GitHub Actions + Postgres)에서 자동 실행
+- 동시 수정 충돌, 월말 근무 수정 시 다음 달 급여 재계산 등 [docs/work-review-flow.md](docs/work-review-flow.md)의 나머지 확인 항목을 점검 스크립트에 추가
 - 번들 분할(현재 메인 번들 약 610KB)로 초기 로딩 개선
 - 근무표 이미지 업로드(OCR) 기능 설계 검토
