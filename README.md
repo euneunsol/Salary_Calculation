@@ -99,7 +99,7 @@ npm run build      # 프로덕션 빌드
    npm install
    npm run dev            # http://localhost:5173
    ```
-3. 배포(Cloudflare Pages): Root directory `web`, Build command `npm run build`, Output `dist`, 환경변수 2개 등록. `web/public/_redirects`가 SPA 경로를 `index.html`로 연결합니다. Supabase Authentication → URL Configuration에 배포 주소를 추가합니다.
+3. 배포(Cloudflare Workers): Workers 및 Pages → 애플리케이션 생성 → Git 리포지토리에서 연결. 루트 디렉터리 `web`, 빌드 명령 `npm run build`, 배포 명령 `npx wrangler deploy`, 빌드 변수에 `VITE_SUPABASE_URL`·`VITE_SUPABASE_ANON_KEY` 등록. `web/wrangler.jsonc`가 `dist`를 정적 자산으로 올리고 SPA 경로를 `index.html`로 돌려줍니다. Supabase Authentication → URL Configuration에 배포 주소를 추가합니다.
 
 ## 디렉터리 구조
 

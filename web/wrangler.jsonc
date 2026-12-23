@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Cloudflare Workers 정적 자산 배포 설정. 이름은 대시보드의 Worker 이름과 같아야 한다.
+  "name": "salary-calculation",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // 새로고침·직접 접속 시 React Router 경로를 index.html로 돌려준다.
+    "not_found_handling": "single-page-application"
+  }
+}
