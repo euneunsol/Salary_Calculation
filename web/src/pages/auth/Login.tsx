@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { buttonClass, inputClass, labelClass } from '../../components/ui/classNames';
 import { ErrorText } from '../../components/ui/ErrorText';
-import wordmark from '../../assets/brand-wordmark.png';
+import { BrandMark } from '../../components/ui/Brand';
 import { useAuth } from '../../features/auth/AuthProvider';
 import { authErrorMessage, withAuthTimeout } from '../../features/auth/authError';
 
@@ -36,7 +36,7 @@ export function Login() {
 
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-shell px-4">
-      <img src={wordmark} alt="Salary Flow" className="h-20 w-auto" />
+      <BrandMark size="lg" />
       <form
         onSubmit={handleSubmit}
         className="w-full max-w-sm space-y-4 rounded-2xl border border-hairline bg-paper p-6 shadow-sm"

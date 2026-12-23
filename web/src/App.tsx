@@ -23,7 +23,7 @@ import { OwnerPayroll as OwnerPayrollPage } from './pages/owner/OwnerPayroll';
 import { OwnerDashboard as OwnerDashboardPage } from './pages/owner/OwnerDashboard';
 import {
   NotFound,
-} from './pages/stubs';
+} from './pages/NotFound';
 
 export default function App() {
   return (
